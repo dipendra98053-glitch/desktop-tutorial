@@ -1,5 +1,16 @@
-# Welcome to GitHub Desktop!
+# Dipendra Patel — Developer Portfolio
 
-This is your README. READMEs are where you can communicate what your project is and how to use it.
+Responsive single-page portfolio built with HTML and CSS.
 
-Write your name on line 6, save it, and then head back to GitHub Desktop.
+## Sections
+- About
+- Skills and interests
+- Selected projects: MachinaGuard AI and SmartStep
+- Contact links: LinkedIn and GitHub
+
+## Run locally
+Open `index.html` in a modern browser.
+
+## Links
+- LinkedIn: https://www.linkedin.com/in/dipendra-patel-070b88452/
+- GitHub: https://github.com/dipendra98053-glitch
