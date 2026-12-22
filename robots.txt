@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dipendra-patel-portfolio-github.vercel.app/sitemap.xml
