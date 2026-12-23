@@ -96,20 +96,66 @@ footer{border-color:#333;color:#888;text-transform:uppercase;font-size:.7rem}.ba
 @keyframes tickerMove{to{transform:translateX(-50%)}}@keyframes redPulse{0%,100%{transform:scale(.9);opacity:.65}50%{transform:scale(1.15);opacity:1}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0 58px;min-height:unset}.hero h1{font-size:clamp(3.5rem,17vw,6rem)}.portrait-wrap{justify-self:start;margin:18px 0 0 18px}.profile-photo{width:225px;height:275px}.section{padding:65px 0}.section h2{font-size:clamp(2.5rem,12vw,4rem)}.contact-panel{padding:28px}.ticker span{font-size:.65rem;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.ticker-track,.hero:before{animation:none}}
+ 
+/* Reference-inspired cinematic portfolio entrance */
+.intro-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#050505;color:#f7f3ee;display:grid;place-items:center;isolation:isolate;opacity:1;visibility:visible;transition:opacity 1s cubic-bezier(.7,0,.2,1),visibility 1s}
+.intro-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-red-glow{position:absolute;width:min(46vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff3d263d 0,#e32b1820 28%,#ff271008 53%,transparent 72%);filter:blur(18px);animation:glowBreathe 2.8s ease-in-out infinite;z-index:-1}
+.intro-orbit-scene{position:absolute;left:50%;top:49%;width:260px;height:260px;transform:translate(-50%,-50%) scale(.72);animation:orbitSceneExit 1.2s 2.15s cubic-bezier(.7,0,.2,1) forwards;z-index:3}
+.intro-orbit-ring{position:absolute;inset:12px;border:1px solid #ff604b55;border-radius:50%;box-shadow:0 0 45px #ff382c25,inset 0 0 35px #ff382c12;animation:ringPulse 2.2s ease-in-out infinite}
+.intro-orbit-ring:before,.intro-orbit-ring:after{content:"";position:absolute;inset:25px;border:1px solid #ff493b35;border-radius:50%;transform:rotateX(68deg) rotate(-22deg)}
+.intro-orbit-ring:after{inset:-8px;transform:rotateX(72deg) rotate(34deg);border-color:#ffad7140}
+.intro-orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;display:grid;place-items:center;border-radius:50%;font-size:1.25rem;font-weight:1000;letter-spacing:-.08em;color:#1a0805;background:radial-gradient(circle at 35% 25%,#ffb19a,#ff4b34 52%,#8d140e);box-shadow:0 0 22px #ff452c,0 0 75px #ff3c2c8c,0 0 140px #ff3c2c3b;animation:corePop .85s cubic-bezier(.2,.8,.2,1) both}
+.intro-particles{position:absolute;inset:0;border-radius:50%;animation:particleSpin 7s linear infinite}
+.intro-particle{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:2px;background:var(--particle-color);box-shadow:0 0 12px var(--particle-color);transform:rotate(var(--angle)) translateX(var(--orbit-radius)) rotate(var(--reverse-angle));animation:particleTwinkle 1.3s ease-in-out infinite alternate}
+.intro-particle:nth-child(3n){width:5px;height:5px;border-radius:50%}
+.intro-title-back{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.75);white-space:nowrap;font-size:clamp(4.8rem,16vw,17rem);line-height:.8;font-weight:1000;letter-spacing:-.105em;color:#ff3e2f;text-shadow:0 0 35px #ff372b55,0 12px 60px #ff382c24;opacity:0;animation:titleReveal 1.25s 2.15s cubic-bezier(.16,1,.3,1) forwards;z-index:1}
+.intro-showcase{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(180px,30vw) 1fr;align-items:center;gap:2vw;padding:clamp(25px,6vw,90px);opacity:0;transform:translateY(35px) scale(.97);animation:showcaseReveal 1.15s 2.7s cubic-bezier(.16,1,.3,1) forwards;z-index:4}
+.intro-side-copy{align-self:center}.intro-small-label,.intro-side-meta>span{font-size:.68rem;letter-spacing:.23em;font-weight:900;color:#ff6658}
+.intro-side-copy h2{font-size:clamp(2.3rem,5.6vw,6rem);line-height:.82;letter-spacing:-.09em;font-weight:1000;margin:16px 0;text-transform:uppercase}
+.intro-side-copy h2 em{font-style:normal;color:#ff493b}.intro-side-copy p,.intro-side-meta small{font-size:.65rem;letter-spacing:.15em;color:#b7aaa5;font-weight:800}
+.intro-line{display:block;width:76px;height:3px;background:#ff493b;margin-top:24px;box-shadow:0 0 18px #ff493b}
+.intro-portrait{height:min(67vh,570px);align-self:end;display:flex;align-items:end;justify-content:center;position:relative}
+.intro-portrait:before{content:"";position:absolute;bottom:0;width:90%;height:80%;background:radial-gradient(ellipse,#ff382c3d,transparent 68%);filter:blur(18px)}
+.intro-portrait img{position:relative;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 40px #000) drop-shadow(0 0 24px #ff352c32);animation:portraitFloat 4s ease-in-out infinite}
+.intro-side-meta{justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.intro-side-meta strong{font-size:clamp(1.8rem,4.5vw,4.6rem);line-height:.92;letter-spacing:-.08em;color:#f7f1ed}
+.intro-side-meta strong:first-of-type{color:#ff493b}
+.intro-side-meta small{margin-top:16px;max-width:180px;line-height:1.7}
+.intro-bottom{position:absolute;left:clamp(20px,5vw,70px);right:clamp(20px,5vw,70px);bottom:25px;display:flex;justify-content:space-between;color:#a99e99;font-size:.58rem;font-weight:900;letter-spacing:.18em;opacity:0;animation:fadeIn .6s 3.25s forwards;z-index:5}
+.intro-skip{position:absolute;right:clamp(20px,5vw,70px);top:24px;background:transparent;color:#d6c9c3;border:1px solid #ffffff40;padding:9px 13px;font-size:.62rem;letter-spacing:.12em;font-weight:900;cursor:pointer;z-index:6;transition:.2s}
+.intro-skip:hover{background:#ff493b;color:#080504;border-color:#ff493b}
+@keyframes glowBreathe{0%,100%{transform:scale(.72);opacity:.55}50%{transform:scale(1.18);opacity:1}}
+@keyframes corePop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ringPulse{0%,100%{transform:scale(.92) rotateX(8deg);opacity:.55}50%{transform:scale(1.04) rotateX(-8deg);opacity:1}}
+@keyframes particleSpin{to{transform:rotate(360deg)}}
+@keyframes particleTwinkle{from{opacity:.35;filter:brightness(.8)}to{opacity:1;filter:brightness(1.6)}}
+@keyframes orbitSceneExit{to{opacity:0;transform:translate(-50%,-50%) scale(2.8);filter:blur(14px)}}
+@keyframes titleReveal{to{opacity:.95;transform:translate(-50%,-50%) scale(1)}}
+@keyframes showcaseReveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fadeIn{to{opacity:1}}
+@media(max-width:700px){.intro-orbit-scene{width:210px;height:210px}.intro-showcase{grid-template-columns:1fr 42%;gap:10px;padding:24px}.intro-side-copy{grid-column:1;grid-row:1;align-self:end}.intro-side-copy h2{font-size:clamp(2.1rem,10vw,3.6rem)}.intro-portrait{grid-column:2;grid-row:1 / span 2;height:48vh;align-self:end}.intro-side-meta{grid-column:1;grid-row:2;justify-self:start}.intro-side-meta strong{font-size:1.6rem}.intro-side-meta small{font-size:.52rem}.intro-title-back{top:42%;font-size:clamp(4rem,18vw,8rem)}.intro-bottom{font-size:.48rem;bottom:15px}}
+@media(prefers-reduced-motion:reduce){.intro-screen *{animation:none!important}.intro-showcase{opacity:1;transform:none}.intro-title-back{opacity:.8;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
-<div class="intro-screen" id="introScreen" aria-label="Animated introduction">
-  <div class="intro-content">
-    <div class="intro-kicker">INDEPENDENT STUDENT DEVELOPER · PORTFOLIO 2026</div>
-    <div class="intro-cube-wrap" aria-hidden="true"><div class="intro-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <h2>BUILDING<br><span class="gradient">WHAT’S NEXT.</span></h2>
-    <p>I'm Dipendra Patel — student developer exploring software, AI and electronics.</p>
-    <button class="intro-enter" id="enterPortfolio" type="button">ENTER THE PORTFOLIO&nbsp; →</button>
-    <div class="intro-progress" aria-hidden="true"></div>
+<div class="intro-screen" id="introScreen" aria-label="Animated portfolio entrance">
+  <div class="intro-red-glow"></div>
+  <div class="intro-orbit-scene" aria-hidden="true">
+    <div class="intro-orbit-ring"></div>
+    <div class="intro-orbit-core">DP</div>
+    <div class="intro-particles" id="introParticles"></div>
   </div>
+  <div class="intro-title-back" aria-hidden="true">PORTFOLIO</div>
+  <div class="intro-showcase">
+    <div class="intro-side-copy"><span class="intro-small-label">HELLO, I'M</span><h2>DIPENDRA<br><em>PATEL.</em></h2><p>STUDENT DEVELOPER · AIML</p><span class="intro-line"></span></div>
+    <div class="intro-portrait"><img src="profile.jpg" alt="Dipendra Patel"/></div>
+    <div class="intro-side-meta"><span>CREATIVE MINDSET</span><strong>BUILD.</strong><strong>LEARN.</strong><strong>CREATE.</strong><small>SOFTWARE · AI · ELECTRONICS</small></div>
+  </div>
+  <div class="intro-bottom"><span>WELCOME TO MY DIGITAL WORLD</span><span>INDIA · 2026</span></div>
+  <button class="intro-skip" id="skipIntro" type="button">SKIP INTRO ↗</button>
 </div>
-
 <div class="progress" id="progress"></div><div class="ticker"><div class="ticker-track"><span>SOFTWARE DEVELOPER <b>✳</b> AI & MACHINE LEARNING <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b> ARDUINO & ELECTRONICS <b>✳</b> BUILDING IDEAS <b>✳</b> DIPENDRA PATEL <b>✳</b> SOFTWARE DEVELOPER <b>✳</b> AI & MACHINE LEARNING <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b> ARDUINO & ELECTRONICS <b>✳</b> BUILDING IDEAS <b>✳</b> DIPENDRA PATEL <b>✳</b></span></div></div>
 <header class="site-header"><div class="wrap head-inner"><a class="brand" href="#home">DIPENDRA<span>.</span></a><nav id="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">My approach</a><a href="#contact">Contact</a></nav><div class="head-actions"><button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">☀️</button><button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰ Menu</button></div></div></header>
 <main class="wrap" id="home">
@@ -128,15 +174,18 @@ footer{border-color:#333;color:#888;text-transform:uppercase;font-size:.7rem}.ba
 <script>
 
 const intro=document.getElementById('introScreen');
-const enterIntro=document.getElementById('enterPortfolio');
+const skipIntro=document.getElementById('skipIntro');
 const replayIntro=document.getElementById('replayIntro');
+const particleHost=document.getElementById('introParticles');
+const particleColors=['#ff493b','#ffb347','#ffd84d','#63e6be','#59a8ff','#b78cff','#ff77b7'];
+for(let i=0;i<28;i++){const dot=document.createElement('i');dot.className='intro-particle';dot.style.setProperty('--i',i);dot.style.setProperty('--angle',(i*360/28)+'deg');dot.style.setProperty('--reverse-angle',(-i*360/28)+'deg');dot.style.setProperty('--orbit-radius',(i%2?104:119)+'px');dot.style.setProperty('--particle-color',particleColors[i%particleColors.length]);dot.style.animationDelay=(-i*.11)+'s';particleHost.appendChild(dot)}
 function closeIntro(){intro.classList.add('is-hidden');try{sessionStorage.setItem('dipendra-intro-seen','1')}catch(e){}}
-function playIntro(){intro.classList.remove('is-hidden');try{sessionStorage.removeItem('dipendra-intro-seen')}catch(e){}}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.classList.add('is-hidden')}
-else{try{if(sessionStorage.getItem('dipendra-intro-seen')==='1')intro.classList.add('is-hidden')}catch(e){}}
-enterIntro.addEventListener('click',closeIntro);
+function playIntro(){intro.classList.remove('is-hidden');intro.classList.remove('phase-replay');void intro.offsetWidth;try{sessionStorage.removeItem('dipendra-intro-seen')}catch(e){}}
+skipIntro.addEventListener('click',closeIntro);
 replayIntro.addEventListener('click',()=>{playIntro();});
-setTimeout(()=>{if(!intro.classList.contains('is-hidden'))closeIntro()},5400);
+let introSeen=false;try{introSeen=sessionStorage.getItem('dipendra-intro-seen')==='1'}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||introSeen){intro.classList.add('is-hidden')}
+else{setTimeout(()=>{if(!intro.classList.contains('is-hidden'))closeIntro()},6500)}
 document.querySelectorAll('.card,.panel,.stat,.skill-group,.principle,.journey article,.portrait-wrap').forEach(el=>{
   el.addEventListener('pointermove',ev=>{
     if(ev.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
